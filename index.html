@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XX555 Hub — Multi-Mode Quant & Analytics Platform</title>
+<style>
+  :root {
+    --bg: #050812;
+    --card: #0c1324;
+    --card2: #070b16;
+    --line: #1d2a44;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #22d3ee;
+    --green: #10b981;
+    --red: #ef4444;
+    --amber: #f59e0b;
+    --purple: #a855f7;
+  }
+  * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
+  body { margin: 0; background: var(--bg); color: var(--text); padding: 12px; padding-bottom: 44px; }
+
+  .top-bar {
+    background: linear-gradient(135deg, #111b33, #24122b);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 16px; padding: 14px; margin-bottom: 11px;
+  }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .pill {
+    padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    background: rgba(16, 185, 129, 0.15); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.38);
+  }
+
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 11px; }
+  .tab-btn {
+    background: var(--card); border: 1px solid var(--line); color: var(--muted);
+    border-radius: 11px; padding: 10px 6px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+  .tab-btn.active {
+    background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; border-color: transparent;
+  }
+
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 15px; padding: 13px; margin-bottom: 11px;
+  }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+  .kpi {
+    background: var(--card2); border: 1px solid #1a273e;
+    border-radius: 11px; padding: 9px 6px; text-align: center;
+  }
+  .kpi .k { font-size: 10px; color: var(--muted); font-weight: 700; }
+  .kpi .v { font-size: 15px; font-weight: 900; margin-top: 3px; }
+
+  .num-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; margin-top: 8px; }
+  .n-btn {
+    border: none; border-radius: 10px; padding: 11px 0; font-size: 15px;
+    font-weight: 900; color: #fff; cursor: pointer;
+  }
+  .n-btn:active { transform: scale(0.95); }
+  .c-g { background: #059669; }
+  .c-r { background: #dc2626; }
+  .c-vg { background: linear-gradient(135deg, #059669 50%, #9333ea 50%); }
+  .c-vr { background: linear-gradient(135deg, #dc2626 50%, #9333ea 50%); }
+
+  label { display: block; font-size: 11px; color: var(--muted); margin: 7px 0 3px; font-weight: 700; }
+  input {
+    width: 100%; background: var(--card2); color: var(--text);
+    border: 1px solid #263652; border-radius: 9px; padding: 9px 10px; font-size: 13px;
+  }
+  button.act {
+    border: none; border-radius: 10px; padding: 10px; font-size: 12.5px;
+    font-weight: 800; color: #fff; cursor: pointer; width: 100%;
+  }
+  .btn-rose { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+  .btn-cyan { background: linear-gradient(135deg, #06b6d4, #0284c7); }
+  .btn-sub {
+    background: #152036; border: 1px solid #2a3d5e; color: #e2e8f0;
+    border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+
+  .q-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .q-btn {
+    background: #121c30; border: 1px solid #253654; color: #e2e8f0;
+    border-radius: 8px; padding: 8px 4px; font-size: 12px; font-weight: 800; cursor: pointer;
+  }
+
+  .strip { display: flex; gap: 6px; overflow-x: auto; padding: 7px 0 2px; }
+  .chip {
+    padding: 5px 9px; border-radius: 8px; font-size: 12px; font-weight: 900; flex-shrink: 0;
+    background: var(--card2); border: 1px solid #263754;
+  }
+  .box {
+    margin-top: 9px; background: var(--card2); border: 1px solid #273957;
+    border-radius: 12px; padding: 12px;
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <div class="row">
+    <div>
+      <div style="font-size:18px; font-weight:900; letter-spacing:0.4px;">XX555 <span style="color:#22d3ee;">QUANT HUB</span></div>
+      <div style="font-size:11px; color:#cbd5e1;">WinGo Sequence • Aviator Volatility • Streak & Wallet</div>
+    </div>
+    <span id="topBal" class="pill mono">WALLET: 1,000 PTS</span>
+  </div>
+</div>
+
+<div class="tabs">
+  <button id="t-wingo" class="tab-btn active" onclick="switchTab('wingo')">WinGo Lab</button>
+  <button id="t-aviator" class="tab-btn" onclick="switchTab('aviator')">Aviator Lab</button>
+  <button id="t-wallet" class="tab-btn" onclick="switchTab('wallet')">Streak & Wallet</button>
+</div>
+
+<!-- TAB 1: WINGO -->
+<div id="p-wingo">
+  <div class="card">
+    <div class="row">
+      <strong style="font-size:13.5px; color:#22d3ee;">WinGo Round Logger (0–9)</strong>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-sub" onclick="wgUndo()">Undo</button>
+        <button class="btn-sub" onclick="wgReset()">Reset</button>
+      </div>
+    </div>
+
+    <div class="num-grid">
+      <button class="n-btn c-vr" onclick="wgAdd(0)">0</button>
+      <button class="n-btn c-g" onclick="wgAdd(1)">1</button>
+      <button class="n-btn c-r" onclick="wgAdd(2)">2</button>
+      <button class="n-btn c-g" onclick="wgAdd(3)">3</button>
+      <button class="n-btn c-r" onclick="wgAdd(4)">4</button>
+      <button class="n-btn c-vg" onclick="wgAdd(5)">5</button>
+      <button class="n-btn c-r" onclick="wgAdd(6)">6</button>
+      <button class="n-btn c-g" onclick="wgAdd(7)">7</button>
+      <button class="n-btn c-r" onclick="wgAdd(8)">8</button>
+      <button class="n-btn c-g" onclick="wgAdd(9)">9</button>
+    </div>
+
+    <div id="wgStrip" class="strip mono"></div>
+  </div>
+
+  <div class="card">
+    <div class="g3">
+      <div class="kpi"><div class="k">BIG %</div><div id="wgBig" class="v mono" style="color:#fbbf24;">--%</div></div>
+      <div class="kpi"><div class="k">SMALL %</div><div id="wgSmall" class="v mono" style="color:#38bdf8;">--%</div></div>
+      <div class="kpi"><div class="k">STREAK</div><div id="wgStreak" class="v mono">0</div></div>
+    </div>
+
+    <div class="box">
+      <div class="row">
+        <strong id="wgPick" class="mono" style="font-size:16px; color:#22d3ee;">--</strong>
+        <span id="wgConf" class="pill mono">CONF: --%</span>
+      </div>
+      <div id="wgDesc" style="font-size:12px; color:#cbd5e1; margin-top:6px; line-height:1.45;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 2: AVIATOR -->
+<div id="p-aviator" style="display:none;">
+  <div class="card">
+    <div class="row">
+      <strong style="font-size:13.5px; color:#f43f5e;">Aviator Crash Multiplier Engine</strong>
+      <div style="display:flex; gap:6px;">
+        <button class="btn-sub" onclick="avUndo()">Undo</button>
+        <button class="btn-sub" onclick="avReset()">Reset</button>
+      </div>
+    </div>
+
+    <label>Crash Multiplier (e.g. 1.65)</label>
+    <input type="number" id="avInp" class="mono" step="0.01" min="1.00" placeholder="1.65" />
+    <div style="margin-top:8px;">
+      <button class="act btn-rose" onclick="avAddInput()">+ Add Multiplier</button>
+    </div>
+
+    <div class="q-grid mono">
+      <button class="q-btn" onclick="avPush(1.12)">1.12x</button>
+      <button class="q-btn" onclick="avPush(1.45)">1.45x</button>
+      <button class="q-btn" onclick="avPush(2.20)">2.20x</button>
+      <button class="q-btn" onclick="avPush(4.80)">4.80x</button>
+    </div>
+
+    <div id="avStrip" class="strip mono"></div>
+  </div>
+
+  <div class="card">
+    <div class="g3">
+      <div class="kpi"><div class="k">MEDIAN</div><div id="avMed" class="v mono" style="color:#22d3ee;">--</div></div>
+      <div class="kpi"><div class="k">2.00x+ RATE</div><div id="av2x" class="v mono" style="color:#10b981;">--%</div></div>
+      <div class="kpi"><div class="k">SAFE EXIT</div><div id="avExit" class="v mono" style="color:#fbbf24;">--</div></div>
+    </div>
+
+    <div class="box">
+      <div class="row">
+        <strong id="avMode" class="mono" style="font-size:15.5px; color:#fbbf24;">--</strong>
+        <span id="avStab" class="pill mono">STABILITY: --%</span>
+      </div>
+      <div id="avDesc" style="font-size:12px; color:#cbd5e1; margin-top:6px; line-height:1.45;"></div>
+    </div>
+  </div>
+</div>
+
+<!-- TAB 3: WALLET & STREAK -->
+<div id="p-wallet" style="display:none;">
+  <div class="card">
+    <strong style="font-size:13.5px; color:#10b981;">Daily Streak & Practice Wallet</strong>
+    <div class="g2" style="margin-top:8px;">
+      <div class="kpi"><div class="k">PRACTICE BALANCE</div><div id="wBal" class="v mono" style="color:#10b981;">1,000</div></div>
+      <div class="kpi"><div class="k">DAILY STREAK</div><div id="wStreak" class="v mono" style="color:#fbbf24;">1 DAY</div></div>
+    </div>
+    <div style="margin-top:10px;">
+      <button class="act btn-cyan" onclick="claimDailyBonus()">Claim +100 Daily Streak Points</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let walletPts = 1000;
+  let dayStreak = 1;
+  let wgHist = [5, 7, 6, 2, 0, 7, 2, 8, 8, 8];
+  let avHist = [1.42, 2.35, 1.11, 3.80, 1.68, 1.24, 6.15, 1.92, 1.05, 2.74];
+
+  function switchTab(name) {
+    ["wingo", "aviator", "wallet"].forEach(t => {
+      document.getElementById("p-" + t).style.display = t === name ? "block" : "none";
+      document.getElementById("t-" + t).classList.toggle("active", t === name);
+    });
+  }
+
+  function updateWalletUI() {
+    document.getElementById("topBal").textContent = "WALLET: " + walletPts.toLocaleString() + " PTS";
+    document.getElementById("wBal").textContent = walletPts.toLocaleString();
+    document.getElementById("wStreak").textContent = dayStreak + (dayStreak === 1 ? " DAY" : " DAYS");
+  }
+
+  function claimDailyBonus() {
+    walletPts += 100;
+    dayStreak += 1;
+    updateWalletUI();
+  }
+
+  // ---- WINGO LOGIC ----
+  function wgAdd(n) { wgHist.unshift(n); if (wgHist.length > 50) wgHist.pop(); renderWinGo(); }
+  function wgUndo() { if (wgHist.length > 1) { wgHist.shift(); renderWinGo(); } }
+  function wgReset() { wgHist = [5, 7, 6, 2, 0, 7, 2, 8, 8, 8]; renderWinGo(); }
+
+  function renderWinGo() {
+    document.getElementById("wgStrip").innerHTML = wgHist.slice(0, 12).map(n =>
+      `<span class="chip">${n} (${n >= 5 ? "B" : "S"})</span>`
+    ).join("");
+
+    const sizes = wgHist.map(n => n >= 5 ? "BIG" : "SMALL");
+    const bigPct = Math.round((sizes.filter(s => s === "BIG").length / sizes.length) * 100);
+    const smallPct = 100 - bigPct;
+
+    let st = 0;
+    const first = sizes[0];
+    for (let s of sizes) { if (s === first) st++; else break; }
+    const signed = first === "BIG" ? st : -st;
+
+    const chrono = [...sizes].reverse();
+    const lastState = chrono[chrono.length - 1];
+    let nb = 0, ns = 0, tot = 0;
+    for (let i = 0; i < chrono.length - 1; i++) {
+      if (chrono[i] === lastState) { tot++; if (chrono[i + 1] === "BIG") nb++; else ns++; }
+    }
+    const pB = (nb + 1) / (tot + 2);
+    const pS = (ns + 1) / (tot + 2);
+    const bScore = (pB / (pB + pS)) * 60 + (1 - bigPct / 100) * 20 + (signed <= -3 ? 10 : 0);
+    const sScore = (pS / (pB + pS)) * 60 + (1 - smallPct / 100) * 20 + (signed >= 3 ? 10 : 0);
+
+    const pick = bScore >= sScore ? "BIG" : "SMALL";
+    const conf = Math.min(88, Math.round(Math.max(bScore, sScore)));
+
+    document.getElementById("wgBig").textContent = bigPct + "%";
+    document.getElementById("wgSmall").textContent = smallPct + "%";
+    document.getElementById("wgStreak").textContent = (signed > 0 ? "+" : "") + signed + (signed > 0 ? "B" : "S");
+    document.getElementById("wgPick").textContent = "NEXT BIAS: " + pick;
+    document.getElementById("wgConf").textContent = "CONF: " + conf + "%";
+    document.getElementById("wgDesc").textContent =
+      `Transition + frequency model favors ${pick} (${conf}%). Always keep stake controlled.`;
+  }
+
+  // ---- AVIATOR LOGIC ----
+  function avPush(val) {
+    const v = Number(val);
+    if (!v || v < 1.0) return;
+    avHist.unshift(Number(v.toFixed(2)));
+    if (avHist.length > 50) avHist.pop();
+    renderAviator();
+  }
+  function avAddInput() {
+    const el = document.getElementById("avInp");
+    const v = parseFloat(el.value);
+    if (isNaN(v) || v < 1.0) return alert("1.00 ya us se bara multiplier likhein.");
+    avPush(v);
+    el.value = "";
+  }
+  function avUndo() { if (avHist.length > 2) { avHist.shift(); renderAviator(); } }
+  function avReset() { avHist = [1.42, 2.35, 1.11, 3.80, 1.68, 1.24, 6.15, 1.92, 1.05, 2.74]; renderAviator(); }
+
+  function renderAviator() {
+    document.getElementById("avStrip").innerHTML = avHist.slice(0, 12).map(m =>
+      `<span class="chip" style="color:${m >= 2 ? "#10b981" : "#f43f5e"};">${m.toFixed(2)}x</span>`
+    ).join("");
+
+    const sorted = [...avHist].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const med = sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    const hit2 = Math.round((avHist.filter(m => m >= 2.0).length / avHist.length) * 100);
+    const lowPct = Math.round((avHist.filter(m => m < 1.5).length / avHist.length) * 100);
+
+    let mode = "CONSERVATIVE EXIT";
+    let exit = "1.35x";
+    if (lowPct >= 55) { mode = "SKIP / COOL-DOWN"; exit = "WAIT"; }
+    else if (hit2 >= 50 && med >= 1.8) { mode = "STEADY CASHOUT"; exit = "1.80x"; }
+
+    const stab = Math.max(25, Math.min(86, 100 - Math.round(lowPct * 0.7)));
+    document.getElementById("avMed").textContent = med.toFixed(2) + "x";
+    document.getElementById("av2x").textContent = hit2 + "%";
+    document.getElementById("avExit").textContent = exit;
+    document.getElementById("avMode").textContent = mode;
+    document.getElementById("avStab").textContent = "STABILITY: " + stab + "%";
+    document.getElementById("avDesc").textContent =
+      `Median ${med.toFixed(2)}x, 2x+ rate ${hit2}%, early crash (<1.5x) ${lowPct}%. Suggested exit: ${exit}.`;
+  }
+
+  updateWalletUI();
+  renderWinGo();
+  renderAviator();
+</script>
+</body>
+        </html>
+        
